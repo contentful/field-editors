@@ -46,7 +46,7 @@
     "@contentful/field-editor-reference": "^8.6.0",
     "@contentful/field-editor-shared": "^4.7.0",
     "@contentful/field-editor-validation-errors": "^3.2.4",
-    "@contentful/rich-text-types": "^17.2.7",
+    "@contentful/rich-text-types": "^17.3.0",
     "@emotion/css": "^11.13.5",
     "@handlewithcare/react-prosemirror": "^2.7.0",
     "fast-deep-equal": "^3.1.3",
