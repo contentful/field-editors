@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [0.9.0](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text-alpha@0.8.0...@contentful/field-editor-rich-text-alpha@0.9.0) (2026-12-10)
+
+### Features
+
+- **rich-text:** merge and split table cells ([#2317](https://github.com/contentful/field-editors/issues/2317)) ([83fb2be](https://github.com/contentful/field-editors/commit/83fb2be5918eb1023adf79abb3b52e1902b7dcf8))
+
 # [0.8.0](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text-alpha@0.7.9...@contentful/field-editor-rich-text-alpha@0.8.0) (2026-11-24)
 
 ### Features
