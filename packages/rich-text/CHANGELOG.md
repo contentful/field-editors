@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.9.0](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.8.0...@contentful/field-editor-rich-text@6.9.0) (2026-12-11)
+
+### Features
+
+- **rich-text:** allow embedding assets in table body cells ([#2322](https://github.com/contentful/field-editors/issues/2322)) ([882a4aa](https://github.com/contentful/field-editors/commit/882a4aa91da0ee253a6b322bf19ae1dca76d6630))
+
 # [6.8.0](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.7.0...@contentful/field-editor-rich-text@6.8.0) (2026-12-10)
 
 ### Features
