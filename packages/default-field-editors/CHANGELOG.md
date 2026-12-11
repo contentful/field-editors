@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.3.23](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.22...@contentful/default-field-editors@4.3.23) (2026-12-10)
+
+**Note:** Version bump only for package @contentful/default-field-editors
+
+## [4.3.22](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.21...@contentful/default-field-editors@4.3.22) (2026-11-24)
+
+**Note:** Version bump only for package @contentful/default-field-editors
+
+## [4.3.21](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.20...@contentful/default-field-editors@4.3.21) (2026-11-23)
+
+**Note:** Version bump only for package @contentful/default-field-editors
+
+## [4.3.20](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.19...@contentful/default-field-editors@4.3.20) (2026-11-20)
+
+**Note:** Version bump only for package @contentful/default-field-editors
+
+## [4.3.19](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.18...@contentful/default-field-editors@4.3.19) (2026-11-20)
+
+**Note:** Version bump only for package @contentful/default-field-editors
+
+## [4.3.18](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.17...@contentful/default-field-editors@4.3.18) (2026-11-10)
+
+**Note:** Version bump only for package @contentful/default-field-editors
+
 ## [4.3.17](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.16...@contentful/default-field-editors@4.3.17) (2026-11-05)
 
 **Note:** Version bump only for package @contentful/default-field-editors

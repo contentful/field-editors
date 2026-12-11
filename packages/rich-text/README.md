@@ -10,10 +10,11 @@ This package contains a React `RichTextEditor` component that is used as the def
 import { RichTextEditor } from '@contentful/field-editor-rich-text';
 ```
 
-Pass `withSelectionSync={true}` to opt in to synchronizing the browser caret before editing.
-It defaults to `false`; the plugin is omitted when disabled. Resolve the feature flag before
-mounting the editor. This setting applies when the editor is created, so later changes require
-reopening or remounting the editor.
+## Clearing a field
+
+When an edit leaves only empty paragraphs or list items, the editor removes the locale's field value. Blank paragraphs within documents containing content are preserved. Whitespace, embedded entities, horizontal rules, and tables count as content.
+
+Backspace removes a wholly empty list at its start. It removes a wholly empty table from the start of its first cell or the paragraph immediately after it. A heading keeps its formatting when its final character is deleted; pressing Backspace again removes the empty heading and returns to normal text.
 
 ## ⚠️ Important: Package Configuration
 

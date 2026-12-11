@@ -3,6 +3,42 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [6.8.0](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.7.0...@contentful/field-editor-rich-text@6.8.0) (2026-12-10)
+
+### Features
+
+- **rich-text:** merge and split table cells ([#2317](https://github.com/contentful/field-editors/issues/2317)) ([83fb2be](https://github.com/contentful/field-editors/commit/83fb2be5918eb1023adf79abb3b52e1902b7dcf8))
+
+# [6.7.0](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.6.17...@contentful/field-editor-rich-text@6.7.0) (2026-11-24)
+
+### Features
+
+- **dependencies:** [NT-4532] support App SDK v5 consumers ([#2314](https://github.com/contentful/field-editors/issues/2314)) ([9586578](https://github.com/contentful/field-editors/commit/9586578047398d355651e70326fd357ab66de562))
+
+## [6.6.17](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.6.16...@contentful/field-editor-rich-text@6.6.17) (2026-11-23)
+
+### Bug Fixes
+
+- **rich-text:** keep pasted ordered list type when replacing list content [ES-959] ([#2315](https://github.com/contentful/field-editors/issues/2315)) ([3ff6fcc](https://github.com/contentful/field-editors/commit/3ff6fccc78a724ca5188e3100d8ea211eef9d1bb))
+
+## [6.6.16](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.6.15...@contentful/field-editor-rich-text@6.6.16) (2026-11-20)
+
+### Bug Fixes
+
+- **rich-text:** allow Backspace to remove empty blocks [ES-951] ([#2313](https://github.com/contentful/field-editors/issues/2313)) ([08f4810](https://github.com/contentful/field-editors/commit/08f48105eddd2a959614ebf16ee9cfcbb53dc8e4))
+
+## [6.6.15](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.6.14...@contentful/field-editor-rich-text@6.6.15) (2026-11-20)
+
+### Bug Fixes
+
+- **rich-text:** clear empty paragraph and list values [ES-951] ([#2312](https://github.com/contentful/field-editors/issues/2312)) ([98c962e](https://github.com/contentful/field-editors/commit/98c962ecfdc8d39bbce7fd739795f8b69a6ebac2))
+
+## [6.6.14](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.6.13...@contentful/field-editor-rich-text@6.6.14) (2026-11-10)
+
+### Bug Fixes
+
+- **rich-text:** always sync the browser caret before editing [TOL-4580] ([#2310](https://github.com/contentful/field-editors/issues/2310)) ([4d27bd8](https://github.com/contentful/field-editors/commit/4d27bd85b77885305f141efdc6a06d8ab8665a9c))
+
 ## [6.6.13](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.6.12...@contentful/field-editor-rich-text@6.6.13) (2026-11-05)
 
 ### Bug Fixes

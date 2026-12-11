@@ -14,6 +14,7 @@ import { CharConstraints } from './CharConstraints';
 import { ContentfulEditorIdProvider, getContentfulEditorId } from './ContentfulEditorProvider';
 import { defaultScrollSelectionIntoView } from './editor-overrides';
 import { createOnChangeCallback } from './helpers/callbacks';
+import { isEmptyRichTextDocument } from './helpers/isEmptyRichTextDocument';
 import { toSlateDoc } from './helpers/toSlateDoc';
 import { PlateContent, Plate, PlateContentProps } from './internal/plate';
 import { createPlateEditor } from './internal/pluginAdapter';
@@ -42,8 +43,6 @@ type RichTextProps = {
    */
   onChange?: (doc: Contentful.Document) => unknown;
   withCharValidation?: boolean;
-  /** Enable caret syncing at editor creation. Defaults to false; remount to change it. */
-  withSelectionSync?: boolean;
   queryClient?: QueryClient;
 };
 
@@ -60,7 +59,6 @@ type ConnectedRichTextProps = {
   actionsDisabled?: boolean;
   stickyToolbarOffset?: number;
   withCharValidation?: boolean;
-  withSelectionSync?: boolean;
   queryClient?: QueryClient;
 };
 
@@ -69,12 +67,12 @@ type ConnectedRichTextProps = {
 export const ConnectedRichTextEditor = React.memo(function ConnectedRichTextEditor(
   props: ConnectedRichTextProps,
 ) {
-  const { sdk, onAction, restrictedMarks, withCharValidation, withSelectionSync } = props;
+  const { sdk, onAction, restrictedMarks, withCharValidation } = props;
 
   const id = getContentfulEditorId(sdk);
   const plugins = React.useMemo(
-    () => getPlugins(sdk, onAction ?? noop, restrictedMarks, withCharValidation, withSelectionSync),
-    [sdk, onAction, restrictedMarks, withCharValidation, withSelectionSync],
+    () => getPlugins(sdk, onAction ?? noop, restrictedMarks, withCharValidation),
+    [sdk, onAction, restrictedMarks, withCharValidation],
   );
 
   const initialValue = useDeepCompareMemo(() => {
@@ -166,10 +164,7 @@ const RichTextEditor = (props: RichTextProps) => {
     queryClient,
     ...otherProps
   } = props;
-  const isEmptyValue = React.useCallback(
-    (value) => !value || deepEquals(value, Contentful.EMPTY_DOCUMENT),
-    [],
-  );
+  const isEmptyValue = React.useCallback((value) => !value || isEmptyRichTextDocument(value), []);
   React.useEffect(() => {
     if (!onChange) {
       return;
