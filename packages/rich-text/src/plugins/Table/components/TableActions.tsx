@@ -29,7 +29,7 @@ import {
   setHeader,
   splitCell,
 } from '../actions';
-import { isTableHeaderEnabled } from '../helpers';
+import { isTableHeaderBlockedByAssets, isTableHeaderEnabled } from '../helpers';
 
 export const styles = {
   topRight: css({
@@ -88,6 +88,11 @@ export const TableActions = () => {
     [editor, isOpen],
   );
 
+  // Header cells only accept paragraphs: a first row with assets cannot become a header
+  const isEnableHeaderBlocked = Boolean(
+    editor && !isHeaderEnabled && isTableHeaderBlockedByAssets(editor),
+  );
+
   const toggleHeader = React.useCallback(() => {
     close();
 
@@ -95,11 +100,15 @@ export const TableActions = () => {
       return;
     }
 
+    if (isEnableHeaderBlocked) {
+      return;
+    }
+
     const value = !isHeaderEnabled;
 
     setHeaderEnabled(value);
     setHeader(editor, value);
-  }, [editor, close, isHeaderEnabled]);
+  }, [editor, close, isHeaderEnabled, isEnableHeaderBlocked]);
 
   const action = React.useCallback(
     (
@@ -173,7 +182,7 @@ export const TableActions = () => {
           {t({ id: 'FieldEditors.RichText.Table.SplitCell', message: 'Split cell' })}
         </Menu.Item>
         <Menu.Divider />
-        <Menu.Item onClick={toggleHeader}>
+        <Menu.Item onClick={toggleHeader} disabled={isEnableHeaderBlocked}>
           {isHeaderEnabled ? 'Disable table header' : 'Enable table header'}
         </Menu.Item>
         <Menu.Divider />

@@ -88,6 +88,55 @@ export function getTableCellEntry(editor: PlateEditor, path: Path): NodeEntry | 
 }
 
 /**
+ * Whether the whole selection sits inside one single table cell, header or body.
+ */
+export function isSelectionInSingleTableCell(editor: PlateEditor | null): boolean {
+  if (!editor?.selection) return false;
+
+  const { anchor, focus } = editor.selection;
+  const [anchorCell, anchorCellPath] = getTableCellEntry(editor, anchor.path);
+  const [focusCell, focusCellPath] = getTableCellEntry(editor, focus.path);
+
+  return (
+    !!anchorCell &&
+    !!focusCell &&
+    !!anchorCellPath &&
+    !!focusCellPath &&
+    isCommonPath(anchorCellPath, focusCellPath) &&
+    anchorCellPath.length === focusCellPath.length
+  );
+}
+
+/**
+ * Whether the whole selection sits inside one single table body cell
+ * (not a header cell), and not inside a list or a quote nested in it.
+ */
+export function isSelectionInTableBodyCell(editor: PlateEditor | null): boolean {
+  if (!editor?.selection) return false;
+
+  const { anchor, focus } = editor.selection;
+  const [anchorCell, anchorCellPath] = getTableCellEntry(editor, anchor.path);
+  const [focusCell, focusCellPath] = getTableCellEntry(editor, focus.path);
+
+  if (
+    !anchorCell ||
+    !focusCell ||
+    !anchorCellPath ||
+    !focusCellPath ||
+    anchorCell.type !== BLOCKS.TABLE_CELL ||
+    !isCommonPath(anchorCellPath, focusCellPath) ||
+    anchorCellPath.length !== focusCellPath.length
+  ) {
+    return false;
+  }
+
+  const nestedContainers = [BLOCKS.UL_LIST, BLOCKS.OL_LIST, BLOCKS.QUOTE];
+  return [anchor.path, focus.path].every(
+    (path) => !getNodeEntryFromSelection(editor, nestedContainers, path)[0],
+  );
+}
+
+/**
  * Lists can be inserted anywhere outside of tables. Inside a table they are
  * only allowed when the whole selection sits in a single body cell; header
  * cells only accept paragraphs.
@@ -99,6 +148,14 @@ export function canInsertListAtSelection(editor: PlateEditor | null): boolean {
   const [focusCell] = getTableCellEntry(editor, editor.selection.focus.path);
 
   return anchorCell?.type === BLOCKS.TABLE_CELL && anchorCell === focusCell;
+}
+
+/**
+ * Embedded asset blocks can be inserted outside of tables and inside table body cells.
+ * Entries and resources can only be inserted outside of tables.
+ */
+export function canInsertEmbeddedAssetBlock(editor: PlateEditor | null): boolean {
+  return !isNodeTypeSelected(editor, BLOCKS.TABLE) || isSelectionInTableBodyCell(editor);
 }
 
 export function moveToTheNextLine(editor: PlateEditor) {
