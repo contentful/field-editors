@@ -11,7 +11,8 @@ import {
 import { Text as TextInterface, Element as ElementInterface } from 'slate';
 
 import type { Text, Element } from '../internal';
-import { isText } from '../internal';
+import { isElement, isText } from '../internal';
+import { buildTableGrid, getMissingCellCounts } from '../plugins/Table/grid';
 
 const inlineTypes = new Set<string>(Object.values(INLINES));
 const voidTypes = new Set<string>([
@@ -36,16 +37,17 @@ function isEmptyHyperlink(node: CfBlock | CfInline): boolean {
 function maybeFixUnevenTableRows(el: Element): Element[] {
   const rows = el.children as Element[];
 
-  const rowSize = Math.max(...rows.map((row) => row.children?.length ?? 0));
+  // Use the same grid as the editor's normalizer so cells covered by a
+  // rowspan or colspan count as filled and rows are not over-padded.
+  // Uncached on purpose: `el` is still being built here.
+  const missingCounts = getMissingCellCounts(buildTableGrid(el));
 
-  const fixedRows: Element[] = [];
+  return rows.map((row, rowIndex) => {
+    const missingCells = missingCounts[rowIndex];
+    const isRow = isElement(row) && row.type === BLOCKS.TABLE_ROW && Array.isArray(row.children);
 
-  for (const row of rows) {
-    const missingCells = rowSize - row.children.length;
-
-    if (missingCells === 0) {
-      fixedRows.push(row);
-      continue;
+    if (!isRow || !(missingCells > 0)) {
+      return row;
     }
 
     // Determine padding cell type based on the last cell in the row
@@ -72,10 +74,8 @@ function maybeFixUnevenTableRows(el: Element): Element[] {
       });
     }
 
-    fixedRows.push(paddedRow);
-  }
-
-  return fixedRows;
+    return paddedRow;
+  });
 }
 
 function transformText(node: CfText): Text {
