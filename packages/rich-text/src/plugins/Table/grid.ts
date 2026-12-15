@@ -74,7 +74,7 @@ const cellsOf = (row: unknown): Element[] =>
 // table, and normalization re-runs until the spans are stable.
 const MAX_COLLAPSE_PASSES = 5;
 
-function buildTableGrid(table: Element): TableGrid {
+export function buildTableGrid(table: Element): TableGrid {
   const rows = table.children as Element[];
   const cellCount = rows.reduce((sum, row) => sum + cellsOf(row).filter(isElement).length, 0);
   const maxSpannedWidth = rows.reduce(
