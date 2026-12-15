@@ -3,6 +3,10 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [4.3.25](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.24...@contentful/default-field-editors@4.3.25) (2026-12-15)
+
+**Note:** Version bump only for package @contentful/default-field-editors
+
 ## [4.3.24](https://github.com/contentful/field-editors/compare/@contentful/default-field-editors@4.3.23...@contentful/default-field-editors@4.3.24) (2026-12-11)
 
 **Note:** Version bump only for package @contentful/default-field-editors

@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [6.9.1](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.9.0...@contentful/field-editor-rich-text@6.9.1) (2026-12-15)
+
+### Bug Fixes
+
+- **rich-text:** respect cell spans when padding table rows [ES-1023] ([#2323](https://github.com/contentful/field-editors/issues/2323)) ([fdead50](https://github.com/contentful/field-editors/commit/fdead50bfb37bae75aec9cc11c75b19d736b6d3c))
+
 # [6.9.0](https://github.com/contentful/field-editors/compare/@contentful/field-editor-rich-text@6.8.0...@contentful/field-editor-rich-text@6.9.0) (2026-12-11)
 
 ### Features
